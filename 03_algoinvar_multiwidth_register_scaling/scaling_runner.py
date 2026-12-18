@@ -251,12 +251,12 @@ def print_comparison_table(report: dict, out_file: str, excel_file: str, fig_dir
         "reverification": "Offline Job Reverification Mode"
     }
     backend_name = report.get("backend", "ibm_kingston")
-    backend_title = "IBM Kingston" if "kingston" in backend_name else "IBM Fez"
+    backend_title = backend_name
     widths = report.get("qubit_widths", [])
     by_width = report.get("results_by_width", {})
 
     print("\n" + "=" * 80)
-    print(f"  AlgoInvar: Benchmark Results on {backend_title} (156Q Heron r2)")
+    print(f"  AlgoInvar: Benchmark Results on {backend_title}")
     print(f"  Execution Mode: {mode_titles.get(mode, mode.upper())}")
     print("=" * 80)
     print(f"{'Circuit / Invariant':<24} | {'Exact Ref':<10} | {'Noiseless':<12} | {backend_title:<15} | {'Verdict'}")
