@@ -61,10 +61,10 @@ def print_comparison_table(report: dict, out_file: str, excel_file: str, fig_dir
     }
 
     print("\n" + "=" * 80)
-    print(f"  AlgoInvar: Benchmark Results on IBM Kingston (156Q Heron r2)")
+    print(f"  AlgoInvar: Benchmark Results on {BACKEND}")
     print(f"  Execution Mode: {mode_titles.get(mode, mode.upper())}")
     print("=" * 80)
-    print(f"{'Circuit / Invariant':<22} | {'Exact Ref':<10} | {'Noiseless':<12} | {'IBM Kingston':<15} | {'Verdict'}")
+    print(f"{'Circuit / Invariant':<22} | {'Exact Ref':<10} | {'Noiseless':<12} | {BACKEND:<15} | {'Verdict'}")
     print("-" * 80)
 
     sim = report.get("simulations", {}).get("noiseless", {})
@@ -109,6 +109,7 @@ def print_comparison_table(report: dict, out_file: str, excel_file: str, fig_dir
 
 
 def main():
+    global BACKEND
     parser = argparse.ArgumentParser(description="AlgoInvar: Simulation & IBM Kingston Runner")
     parser.add_argument("--hardware", action="store_true", help="Submit to physical IBM Kingston hardware")
     parser.add_argument("--job-id", type=str, default="", help="Re-read existing job ID offline (0 QPU s)")
@@ -116,7 +117,9 @@ def main():
     parser.add_argument("--crn", type=str, default=IBM_CRN, help="IBM Cloud Instance CRN")
     parser.add_argument("--channel", type=str, default=CHANNEL, help="IBM Runtime channel")
     parser.add_argument("--shots", type=int, default=SHOTS, help="Shots per circuit (default: 8192)")
+    parser.add_argument("--backend", type=str, default=BACKEND, help=f"IBM backend name (default: {BACKEND})")
     args = parser.parse_args()
+    BACKEND = args.backend
 
     token = args.token if args.token != "PASTE_YOUR_IBM_TOKEN_HERE" else None
     crn = args.crn if args.crn != "PASTE_YOUR_IBM_CRN_HERE" else None
@@ -149,7 +152,7 @@ def main():
 
     print("=" * 80)
     print("   AlgoInvar: Simulation-Free Benchmarking of Quantum Hardware")
-    print(f"   Target System: {BACKEND} (156-Qubit IBM Heron r2)")
+    print(f"   Target System: {BACKEND}")
     print(f"   Mode: {mode.upper()} -> Destination: {mode_dir}/")
     print(f"   Configured Shots: {args.shots}")
     print("=" * 80)

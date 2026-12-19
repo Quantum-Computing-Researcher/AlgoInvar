@@ -41,6 +41,7 @@ JOB_ID    = ""                   # Paste existing job_id to re-read offline (0 Q
 
 
 def main():
+    global BACKEND
     parser = argparse.ArgumentParser(description="AlgoInvar: Simulation & IBM Fez Scaling Runner")
     parser.add_argument("--hardware", action="store_true", help="Submit to physical IBM Fez hardware")
     parser.add_argument("--job-id", type=str, default="", help="Re-read existing job ID offline (0 QPU s)")
@@ -49,7 +50,9 @@ def main():
     parser.add_argument("--channel", type=str, default=CHANNEL, help="IBM Runtime channel")
     parser.add_argument("--shots", type=int, default=SHOTS, help="Shots per circuit (default: 8192)")
     parser.add_argument("--widths", type=int, nargs="+", default=WIDTHS, help="Register widths n (default: 4 8 12 16 32 64)")
+    parser.add_argument("--backend", type=str, default=BACKEND, help=f"IBM backend name (default: {BACKEND})")
     args = parser.parse_args()
+    BACKEND = args.backend
 
     token = args.token if args.token != "PASTE_YOUR_IBM_TOKEN_HERE" else None
     crn = args.crn if args.crn != "PASTE_YOUR_IBM_CRN_HERE" else None
@@ -72,7 +75,7 @@ def main():
 
     print("=" * 80)
     print("   AlgoInvar: Simulation-Free Benchmarking of Quantum Hardware")
-    print(f"   Target System: {BACKEND} (156-Qubit IBM Heron)")
+    print(f"   Target System: {BACKEND}")
     print(f"   Evaluated Widths: {args.widths}")
     print(f"   Mode: {mode.upper()} -> Destination: {mode_dir}/")
     print(f"   Configured Shots: {args.shots}")
